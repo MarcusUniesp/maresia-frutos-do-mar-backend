@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Restaurante {
+  id           Int          @id @default(autoincrement())
+  nome         String
+  descricao    String?
+  unidades     Unidade[]
+  redesSociais RedeSocial[]
+}
+
+model Unidade {
+  id             Int      @id @default(autoincrement())
+  nome           String
+  endereco       String
+  latitude       Float?
+  longitude      Float?
+  telefone       String?
+  cardapioPdfUrl String?  @map("cardapio_pdf_url")
+  
+  restauranteId  Int
+  restaurante    Restaurante @relation(fields: [restauranteId], references: [id])
+  
+  fotos          Foto[]
+
+  @@map("unidade")
+}
+
+model Foto {
+  id        Int     @id @default(autoincrement())
+  url       String
+  legenda   String?
+  
+  unidadeId Int
+  unidade   Unidade @relation(fields: [unidadeId], references: [id], onDelete: Cascade)
+
+  @@map("foto")
+}
+
+model RedeSocial {
+  id            Int     @id @default(autoincrement())
+  nome          String
+  url           String
+  icone         String?
+  
+  restauranteId Int
+  restaurante   Restaurante @relation(fields: [restauranteId], references: [id])
+
+  @@map("rede_social")
+}
+
+model MensagemContato {
+  id        Int      @id @default(autoincrement())
+  nome      String
+  email     String
+  telefone  String?
+  mensagem  String
+  criadoEm  DateTime @default(now()) @map("criado_em")
+
+  @@map("mensagem_contato")
+}
