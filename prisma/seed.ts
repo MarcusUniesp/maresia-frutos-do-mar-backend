@@ -30,6 +30,10 @@ async function main() {
             longitude: -35.18042,
             telefone: "(11) 3456-7890",
             cardapioPdfUrl: "/pdfs/centro.pdf",
+            descricao:
+              "Nossa unidade principal no coração da cidade, com vista para o mar e ambiente sofisticado.",
+            especialidade: "Frutos do Mar Premium",
+            horario: "Ter a Dom: 18h às 23h30",
             fotos: {
               create: [
                 {
@@ -58,6 +62,10 @@ async function main() {
             longitude: -35.176464,
             telefone: "(11) 2345-6789",
             cardapioPdfUrl: "/pdfs/ponta-negra.pdf",
+            descricao:
+              "Localizada na praia, perfeita para almoços de fim de semana com a família.",
+            especialidade: "Petiscos e Drinks",
+            horario: "Seg a Dom: 11h30 às 22h",
             fotos: {
               create: [
                 {
@@ -82,6 +90,10 @@ async function main() {
             longitude: -35.206689,
             telefone: "(11) 4567-8901",
             cardapioPdfUrl: null, // Propositalmente nulo para teste
+            descricao:
+              "No shopping, ideal para quem busca praticidade sem abrir mão da qualidade.",
+            especialidade: "Menu Executivo",
+            horario: "Seg a Sáb: 10h às 22h | Dom: 12h às 20h",
             fotos: {
               create: [], // Propositalmente nulo para teste
             },

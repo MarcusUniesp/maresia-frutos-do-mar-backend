@@ -23,6 +23,9 @@ model Unidade {
   longitude      Float?
   telefone       String?
   cardapioPdfUrl String?  @map("cardapio_pdf_url")
+  descricao      String?
+  especialidade  String?
+  horario        String?
   
   restauranteId  Int
   restaurante    Restaurante @relation(fields: [restauranteId], references: [id])
