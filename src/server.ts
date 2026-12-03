@@ -6,6 +6,7 @@ import redeSocialRoutes from "./routes/redeSocial.routes";
 import mensagemContatoRoutes from "./routes/mensagemContato.routes";
 import authRoutes from "./routes/auth.routes";
 import adminUnidadeRoutes from "./routes/adminUnidade.routes";
+import adminFotoRoutes from './routes/adminFoto.routes';
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.use("/api/redes-sociais", redeSocialRoutes);
 app.use("/api/contato", mensagemContatoRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/admin/unidades", adminUnidadeRoutes);
+app.use("/api/admin/fotos", adminFotoRoutes);
 
 // Iniciar o servidor
 const PORT = process.env.PORT || 3001;
