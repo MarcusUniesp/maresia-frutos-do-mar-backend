@@ -27,6 +27,9 @@ export const createUnidade = async (req: AuthRequest, res: Response) => {
       telefone,
       cardapioPdfUrl,
       restauranteId,
+      descricao,
+      especialidade,
+      horario,
     } = req.body;
 
     if (!nome || !endereco || !restauranteId) {
@@ -44,6 +47,9 @@ export const createUnidade = async (req: AuthRequest, res: Response) => {
         telefone,
         cardapioPdfUrl,
         restauranteId: Number(restauranteId),
+        descricao,
+        especialidade,
+        horario,
       },
     });
 
@@ -58,8 +64,17 @@ export const createUnidade = async (req: AuthRequest, res: Response) => {
 export const updateUnidade = async (req: AuthRequest, res: Response) => {
   try {
     const { id } = req.params;
-    const { nome, endereco, latitude, longitude, telefone, cardapioPdfUrl } =
-      req.body;
+    const {
+      nome,
+      endereco,
+      latitude,
+      longitude,
+      telefone,
+      cardapioPdfUrl,
+      descricao,
+      especialidade,
+      horario,
+    } = req.body;
 
     const unidade = await prisma.unidade.update({
       where: { id: Number(id) },
@@ -70,6 +85,9 @@ export const updateUnidade = async (req: AuthRequest, res: Response) => {
         longitude: longitude ? Number(longitude) : null,
         telefone,
         cardapioPdfUrl,
+        descricao,
+        especialidade,
+        horario,
       },
     });
 
