@@ -120,6 +120,20 @@ async function main() {
     },
   });
 
+  // Cria um administrador padrão
+  const bcrypt = require('bcryptjs');
+  const senhaHash = await bcrypt.hash('admin123', 10);
+
+  await (prisma as any).admin.create({
+    data: {
+      email: 'admin@maresia.com',
+      senha: senhaHash,
+      nome: 'Administrador',
+    },
+  });
+
+  console.log('👤 Admin padrão criado: admin@maresia.com / admin123');
+
   console.log("✅ Seed concluído com sucesso! O banco de dados está pronto.");
 }
 
